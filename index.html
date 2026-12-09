@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crystal Marie R. Polo | ISC101 Digital Academic Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!--
+    SAVE THIS FILE AS: index.html
+    KEEP THESE IN THE SAME FOLDER:
+      images/data-activity.jpg
+      images/timeline.jpg
+      images/networking-slide1.jpg
+      images/portfolio-screenshot.jpg
+      files/Polo_DataActivity.xlsx
+      files/Networking_Basics.pptx
+  -->
+
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --card: #ffffff;
+      --text: #3a2f33;
+      --muted: #7a6a70;
+      --accent: #c2577a;
+      --accent-dark: #9c3f5e;
+      --soft: #f7e3ea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Quicksand", "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #fff1f6 0%, #fdf8f6 45%, #fdf8f6 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top buttons */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--soft);
+    }
+    .topbar nav { max-width: 1100px; margin: auto; padding: 12px 20px; }
+    .topbar ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .topbar a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--accent-dark);
+      background: var(--soft);
+      padding: 9px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .topbar a:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+    .topbar a.active { background: var(--accent); color: #fff; box-shadow: 0 4px 10px rgba(194, 87, 122, 0.3); }
+
+    /* Layout */
+    main { max-width: 1100px; width: 100%; margin: auto; padding: 40px 20px 20px; flex: 1; }
+    .page { display: none; }
+    .page.show { display: block; }
+    h1.page-title {
+      font-family: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
+      font-weight: 700;
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .page-sub { color: var(--muted); margin-bottom: 28px; }
+    h3 { margin-bottom: 6px; color: var(--accent-dark); }
+    h3.sub { margin-top: 16px; }
+    p { margin-bottom: 12px; }
+
+    /* Home */
+    .welcome {
+      text-align: center;
+      min-height: 62vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 10px;
+    }
+    .sparkle { color: var(--accent); letter-spacing: 6px; font-size: 1.2rem; margin-bottom: 0; }
+    .welcome-word {
+      font-family: "Great Vibes", "Brush Script MT", "Segoe Script", cursive;
+      font-weight: 400;
+      font-size: 7.5rem;
+      line-height: 1.1;
+      color: var(--accent);
+      text-shadow: 3px 3px 0 var(--soft);
+    }
+    .my-name {
+      font-family: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
+      font-weight: 700;
+      font-size: 3rem;
+      color: var(--accent-dark);
+      margin: 4px 0 10px;
+    }
+    .welcome .course { font-weight: 600; font-size: 1.15rem; color: var(--muted); margin-bottom: 2px; }
+    .welcome .school { color: var(--muted); margin-bottom: 18px; }
+    .welcome .intro { max-width: 560px; margin-bottom: 26px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 26px;
+      border-radius: 25px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn.light { background: var(--soft); color: var(--accent-dark); }
+    .btn.light:hover { background: var(--accent); color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+    .card .tag {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .shot {
+      background: var(--soft);
+      border-radius: 10px;
+      height: 200px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: block;
+    }
+    .shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    .ppt-preview {
+      margin-top: 20px;
+      padding: 16px;
+      background: #fff8fb;
+      border: 1px solid var(--soft);
+      border-radius: 12px;
+    }
+    .ppt-preview h2 { color: var(--accent-dark); margin-bottom: 6px; }
+    .ppt-preview p { font-size: 0.9rem; color: var(--muted); }
+    /* Skills */
+    .skill { margin-bottom: 16px; }
+    .skill-top { display: flex; justify-content: space-between; font-size: 0.95rem; }
+    .bar { background: var(--soft); border-radius: 10px; height: 10px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: var(--accent); border-radius: 10px; }
+    ul.plain { padding-left: 20px; }
+    ul.plain li { margin-bottom: 6px; }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 24px 20px;
+      background: var(--card);
+      border-top: 2px solid var(--soft);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer p { margin-bottom: 2px; }
+
+    @media (max-width: 600px) {
+      .welcome-word { font-size: 4.8rem; }
+      .my-name { font-size: 2.2rem; }
+      h1.page-title { font-size: 2.4rem; }
+      .topbar a { padding: 7px 14px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <nav>
+      <ul>
+        <li><a href="#home" data-page="home">Home</a></li>
+        <li><a href="#about" data-page="about">About Me</a></li>
+        <li><a href="#accomplishments" data-page="accomplishments">Academic Accomplishments</a></li>
+        <li><a href="#projects" data-page="projects">Projects</a></li>
+        <li><a href="#skills" data-page="skills">Skills</a></li>
+        <li><a href="#reflection" data-page="reflection">Reflection</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <div class="page" id="home">
+      <div class="welcome">
+        <p class="sparkle">&#10047; &nbsp; &#10084; &nbsp; &#10047;</p>
+        <h1 class="welcome-word">Welcome</h1>
+        <h2 class="my-name">Crystal Marie R. Polo</h2>
+        <p class="course">ISC101 – Introduction to Computing &nbsp;|&nbsp; BSIS 1-C</p>
+        <p class="school">State University of Northern Negros</p>
+        <p class="intro">This is my Digital Academic Portfolio. Here you can see my outputs, projects, and what I have learned in ISC101. Use the buttons at the top to explore each section.</p>
+        <a class="btn" href="#about">Get to Know Me</a>
+      </div>
+    </div>
+
+    <!-- ABOUT ME -->
+    <div class="page" id="about">
+      <h1 class="page-title">About Me</h1>
+      <p class="page-sub">A short look at who I am and where I study.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Profile</h3>
+          <p>Hi! I am Crystal Marie R. Polo, a first-year BSIS (Bachelor of Science in Information Systems) student at the State University of Northern Negros.</p>
+          <p>I shifted to BSIS because I became more interested in computers and wanted to learn more about coding. I want to improve my skills and learn how to create programs. What I enjoy most is having classes with my friends and learning new things about coding, even when it is difficult sometimes.</p>
+          <p>In the future, I want to work in the computer software field, such as becoming a software developer.</p>
+        </div>
+        <div class="card">
+          <h3>Education</h3>
+          <ul class="plain">
+            <li><strong>College:</strong> State University of Northern Negros, BSIS 1-C</li>
+            <li><strong>Senior High School:</strong> USAT College Sagay City Inc., With High Honors</li>
+            <li><strong>Strand:</strong> TVL – Housekeeping and Bartending</li>
+          </ul>
+          <h3 class="sub">Interests</h3>
+          <ul class="plain">
+            <li>Watching movies</li>
+            <li>Singing</li>
+            <li>Cleaning and organizing my space</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACADEMIC ACCOMPLISHMENTS -->
+    <div class="page" id="accomplishments">
+      <h1 class="page-title">Academic Accomplishments</h1>
+      <p class="page-sub">Activities and outputs from ISC101. Click an image to view it in full.</p>
+      <div class="grid">
+
+        <div class="card">
+          <span class="tag">Activity</span>
+          <a class="shot" href="images/data-activity.jpg" target="_blank" rel="noopener">
+            <img src="images/data-activity.jpg" alt="My Data to Information Excel activity with a chart of quiz scores">
+          </a>
+          <h3>Data to Information: Analyze, Visualize, and Decide</h3>
+          <p>An Excel activity where I analyzed the quiz scores of 10 students, computed the class average of 80, made a chart, and identified which students may need extra academic support.</p>
+          <div class="btn-row">
+            <a class="btn" href="images/data-activity.jpg" target="_blank" rel="noopener">View Full Image</a>
+            <a class="btn light" href="files/Polo_DataActivity.xlsx" download>Download Excel File</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Output</span>
+          <a class="shot" href="images/timeline.jpg" target="_blank" rel="noopener">
+            <img src="images/timeline.jpg" alt="My Timeline of Computer Milestones">
+          </a>
+          <h3>Timeline of Computer Milestones</h3>
+          <p>A timeline of 10 important computer milestones, from the abacus (around 3000 BCE) to the IBM Personal Computer (1981). Each one includes its inventor, description, significance, technology impact, and source.</p>
+          <div class="btn-row">
+            <a class="btn" href="images/timeline.jpg" target="_blank" rel="noopener">View Full Image</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="page" id="projects">
+      <h1 class="page-title">Projects</h1>
+      <p class="page-sub">Individual and group projects I worked on in ISC101.</p>
+      <div class="grid">
+
+        <div class="card">
+          <span class="tag">Individual Project</span>
+          <a class="shot" href="#home">
+            <img src="images/portfolio-screenshot.jpg" alt="Screenshot of my Digital Academic Portfolio website">
+          </a>
+          <h3>Digital Academic Portfolio</h3>
+          <p>A personal website I built with HTML and CSS to show my ISC101 outputs. I used Visual Studio Code to write the code and organized the content into separate sections you can click through.</p>
+          <div class="btn-row">
+            <a class="btn" href="#home">View Website</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">Group Project</span>
+          <a class="shot" href="images/networking-slide1.jpg" target="_blank" rel="noopener">
+            <img src="images/networking-slide1.jpg" alt="First slide of the Networking Basics presentation">
+          </a>
+          <h3>Networking Basics (Topic 1.3)</h3>
+          <p>A group PowerPoint presentation about networking. It covers the definition of networking, basic concepts, types of networks, networking devices, and the responsible and ethical use of Internet resources.</p>
+          <div class="btn-row">
+            <a class="btn" href="images/networking-slide1.jpg" target="_blank" rel="noopener">View First Slide</a>
+          </div>
+          <div class="ppt-preview">
+            <h2>View the Complete Presentation</h2>
+            <p>Download the PowerPoint presentation, because an in-page preview is not supported for every browser or device.</p>
+            <a class="btn light" href="files/Networking_Basics.pptx" download>
+              Download Networking Basics presentation
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="page" id="skills">
+      <h1 class="page-title">Skills</h1>
+      <p class="page-sub">What I can do, the tools I use, and what I am still improving.</p>
+      <div class="grid">
+
+        <div class="card">
+          <h3>Computing Skills</h3>
+          <div class="skill">
+            <div class="skill-top"><span>HTML</span><span>Beginner</span></div>
+            <div class="bar"><span style="width: 55%;"></span></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>CSS</span><span>Beginner</span></div>
+            <div class="bar"><span style="width: 50%;"></span></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Canva (design)</span><span>Intermediate</span></div>
+            <div class="bar"><span style="width: 70%;"></span></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Excel / WPS</span><span>Intermediate</span></div>
+            <div class="bar"><span style="width: 65%;"></span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tools I Used</h3>
+          <ul class="plain">
+            <li>Visual Studio Code and Notepad (coding)</li>
+            <li>Canva (designs and presentations)</li>
+            <li>Excel and WPS (spreadsheets and documents)</li>
+            <li>PowerPoint (group presentation)</li>
+            <li>Google Classroom (activities and submissions)</li>
+            <li>Messenger (class communication and sending proof of work)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Other Competencies</h3>
+          <ul class="plain">
+            <li>Organizing information and files</li>
+            <li>Analyzing data and computing averages</li>
+            <li>Working with groupmates</li>
+            <li>Following instructions and meeting deadlines</li>
+          </ul>
+          <h3 class="sub">Still Improving</h3>
+          <ul class="plain">
+            <li>Coding</li>
+            <li>Public speaking</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="page" id="reflection">
+      <h1 class="page-title">Reflection</h1>
+      <p class="page-sub">My learning journey in ISC101.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>What I Learned</h3>
+          <p>In ISC101, I learned the basics of computing, including how computers developed over time, how data becomes useful information, and how networks connect devices. I also learned how to use tools like Excel, PowerPoint, and Canva for school work, and how a website is made by building this portfolio with HTML and CSS.</p>
+        </div>
+        <div class="card">
+          <h3>Challenges I Encountered</h3>
+          <p>The hardest part was coding. A small mistake, like a missing tag or a wrong symbol, can make the page look different or stop working, and it took time to find the error. Speaking in front of the class was also a challenge for me because I get nervous.</p>
+        </div>
+        <div class="card">
+          <h3>How I Improved</h3>
+          <p>I got better by practicing, rechecking my code line by line, and asking my classmates for help when I was stuck. Being organized helped me keep my files and outputs in order. I still want to improve my coding skills and my public speaking, and I plan to keep practicing so I can become a better software developer someday.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>ISC101 – Introduction to Computing | Digital Academic Portfolio Project</p>
+    <p>&copy; 2026 Crystal Marie R. Polo | BSIS 1-C | State University of Northern Negros</p>
+  </footer>
+
+  <script>
+    var pages = document.querySelectorAll(".page");
+    var links = document.querySelectorAll(".topbar a");
+
+    function showPage() {
+      var id = window.location.hash.replace("#", "") || "home";
+      var found = false;
+      pages.forEach(function (p) {
+        var match = p.id === id;
+        p.classList.toggle("show", match);
+        if (match) found = true;
+      });
+      if (!found) {
+        id = "home";
+        document.getElementById("home").classList.add("show");
+      }
+      links.forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("data-page") === id);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", showPage);
+    showPage();
+  </script>
+
+</body>
+</html>
